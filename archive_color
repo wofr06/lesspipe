@@ -44,7 +44,7 @@ get_file_code() {
 	[[ $line != *.* ]] && return 1
 	echo "*.${line##*.}"
 }
-
+[[ -n $BASH_VERSION && ${BASH_VERSION%%.*} -lt 5 ]] && echo "archive_color: bash version $BASH_VERSION to small, need at least 5, exiting" && exit
 [[ -t 0 ]] && echo "Example: tar tvzf some_tarball.tar.gz | archive_color" && exit 0
 
 declare -A FILE_TYPE_TO_COLOR
