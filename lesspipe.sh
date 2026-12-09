@@ -36,7 +36,7 @@ filetype () {
 	fi
 	fext=$(fileext "$fname")
 	### get file type from mime type
-	ft=$(file -L -s -b --mime "$1" 2> /dev/null) || ft=$(file -s -b --mime "$1" 2> /dev/null)
+	ft=$(file -L -s -b --mime "$1" 2> /dev/null |head -n 1) || ft=$(file -s -b --mime "$1" 2> /dev/null | head -n 1)
 	[[ $ft == *=* ]] && fchar="${ft##*=}" || fchar=utf-8
 	fcat="${ft%/*}"
 	ft="${ft#*/}"; ft="${ft%;*}"; ft="${ft#x-script.}"; ft="${ft#x-}"
@@ -105,7 +105,7 @@ filetype () {
 	[[ "$fcat" == message && $ftype == plain ]] && ftype=msg
 	[[ "$fcat" == message && $ftype == rfc822 ]] && fcat=text && ftype=email
 	if [[ "$fcat" == application && "$ftype" == octet-stream || "$ftype" == pem-file || "$fcat" == text && $ftype == plain ]]; then
-		ft=$(file -L -s -b "$1" 2> /dev/null)
+		ft=$(file -L -s -b "$1" 2> /dev/null | head -n 1)
 		# first check if the file command yields something
 		case $ft in
 			*mat-file*)

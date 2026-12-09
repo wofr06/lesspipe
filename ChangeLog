@@ -1,6 +1,7 @@
 ****************************************************************************
 # ChangeLog for lesspipe.sh						   #
 ****************************************************************************
+- use only 1st line of the file command output (multiarch files on MacOS, #220)
 Version 2.30 Nov 10 2026
 - correct bug when symlinks were involved (#217) and add tests for symlinks
 - fix git not displaying the output (e.g. for git diff)
