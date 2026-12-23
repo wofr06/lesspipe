@@ -43,6 +43,7 @@ filetype () {
 	ftype="${ft#vnd\.}"
 	# chose better filetype name
 	[[ -n $fext && $fchar != binary && $fext == log ]] && ftype="log"
+	[[ -n $fext && $fchar != binary && $fext == xmq ]] && ftype="xmq"
 	[[ $ftype == html && -n $fext && $fext != htm* ]] && ftype="$fext"
 
 	case "$ftype" in
@@ -608,6 +609,9 @@ isfinal () {
 		xml)
 			[[ -z $file2 ]] &&
 			has_cmd xmq 'xmq: 4.0' && cmd=(isxmq "$1" xml) ;;
+		xmq)
+			[[ -z $file2 ]] &&
+			has_cmd xmq 'xmq: 4.0' && cmd=(isxmq "$1" xmq) ;;
 		html)
 			[[ -z $file2 ]] && has_htmlprog && cmd=(ishtml "$1") ;;
 		dtb|dts)
