@@ -93,8 +93,6 @@ filetype () {
 			[[ $fcat == text ]] && ftype="$fext" ;;
 		tsx)
 			[[ $fcat == text ]] && ftype=typescript-jsx ;;
-		appimage|AppImage)
-			[[ $fcat == application && -x "$1" ]] && ftype=appimage ;;
 		snap)
 			[[ $fcat == application ]] && ftype="$fext" ;;
 		# do not process dmg files as plain zlib files, if 7z not installed
@@ -394,7 +392,7 @@ get_unpack_cmd () {
 		archive)
 			{ has_cmd ar && prog='ar'; } ||
 			{ has_cmd bsdtar && prog=bsdtar; } ;;
-		appimage|snap)
+		snap)
 			has_cmd unsquashfs && cmd=(isimage "$x" "$2" "$file2") ;;
 	esac
 	# 7z formats and fall back to 7z supported formats
@@ -838,14 +836,11 @@ ispdf () {
 }
 
 isimage () {
-	if [[ "$1" == appimage ]]; then
-		offset="-o $("$2" --appimage-offset)"
-	fi
 	if [[ -z "$3" ]]; then
 		[[ "$1" == snap ]] && has_cmd snap && snap info "$2" && separatorline
-		istemp "unsquashfs -d . -llc $offset" "$2"
+		istemp "unsquashfs -d . -llc "$2"
 	else
-		istemp "unsquashfs -cat $offset" "$2" "$3"
+		istemp "unsquashfs -cat "$2" "$3"
 	fi
 }
 
