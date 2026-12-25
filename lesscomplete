@@ -53,13 +53,10 @@ filetype () {
 				esac
 			fi
 		fi
-		if [[ "$fext" == appimage || "$fext" == snap ]]; then
+		if [[ "$fext" == snap ]]; then
 			ftype="$fext"
-		elif [[ "$fext" == AppImage ]]; then
-			ftype=appimage
 		fi
 	fi
-
 	echo "$ftype:$fchar:$fcat"
 }
 
@@ -221,7 +218,7 @@ get_unpack_cmd () {
 		archive)
 			{ has_cmd ar && prog='ar'; } ||
 			{ has_cmd bsdtar && prog=bsdtar; } ;;
-		appimage|snap)
+		snap)
 			has_cmd unsquashfs && cmd=(isimage "$x" "$2" "$file2") ;;
 	esac
 	# 7z formats and fall back to 7z supported formats
@@ -314,13 +311,10 @@ cabextract2 () {
 }
 
 isimage () {
-	if [[ "$1" == appimage ]]; then
-		offset="-o $("$2" --appimage-offset)"
-	fi
 	if [[ -z "$3" ]]; then
-		istemp "unsquashfs -d . -lc $offset" "$2"
+		istemp "unsquashfs -d . -lc" "$2"
 	else
-		istemp "unsquashfs -cat $offset" "$2" "$3"
+		istemp "unsquashfs -cat" "$2" "$3"
 	fi
 }
 

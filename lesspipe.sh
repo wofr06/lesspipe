@@ -838,9 +838,9 @@ ispdf () {
 isimage () {
 	if [[ -z "$3" ]]; then
 		[[ "$1" == snap ]] && has_cmd snap && snap info "$2" && separatorline
-		istemp "unsquashfs -d . -llc "$2"
+		istemp "unsquashfs -d . -llc" "$2"
 	else
-		istemp "unsquashfs -cat "$2" "$3"
+		istemp "unsquashfs -cat" "$2" "$3"
 	fi
 }
 
