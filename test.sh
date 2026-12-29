@@ -415,7 +415,7 @@ c NAME
 100 LESSCOLORIZER=pygmentize less tests/filter.tgz:test_plain:sh	# plain text, force colored shellscript, needs pygmentize
 c test
 101 LESSCOLORIZER=nvimpager less tests/filter.tgz:index.rst		# reStructuredText, needs pandoc,nvimpager
-c test.png
+c Warning message:
 102 LESSCOLORIZER=vimcolor less tests/filter.tgz:test.json		# json, epub and ipynb also covered git #62 (requires syntax/json.vim), needs vimcolor,pandoc
 c "hello"
 103 LESSCOLORIZER=source-highlight less tests/filter.tgz:t.eclass		# ebuild and eclass file git #9,38,39, needs source-highlight

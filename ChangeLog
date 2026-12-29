@@ -1,6 +1,8 @@
 ****************************************************************************
 # ChangeLog for lesspipe.sh						   #
 ****************************************************************************
+- add support for xmq files (#222)
+- add mdcat again as viewer for markdown files, maintainer changed (#221)
 - security fix: remove support for appimage files (introduced in version 2.13)
 - check for valid bash version in archive_color (#219)
 - use only 1st line of the file command output (multiarch files on MacOS, #220)

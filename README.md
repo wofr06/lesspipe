@@ -259,7 +259,7 @@ the author by email [(wp.friebel@gmail.com)](mailto:wp.friebel@gmail.com).
 - crt, pem, csr, crl	requires `openssl`
 - matlab		requires `matdump`
 - Jupyter notebook	requires `pandoc`
-- markdown		requires `pandoc` or a suitable colorizer (e.g. `pygmentize`)
+- markdown		requires `mdcat` or `pandoc` or a suitable colorizer (e.g. `pygmentize`)
 - java.class		requires `procyon`
 - MacOS X plist		requires `plistutil`
 - binary data		requires `strings`
@@ -524,6 +524,7 @@ vimcolor -L (this command is valid both for vimcolor and nvimpager)
 - [id3v2](https://id3v2.sourceforge.net/) (2010)
 - [lzip](https://www.nongnu.org/lzip/lzip.html) (2026)
 - [matdump](https://sourceforge.net/projects/matio/) (2026)
+- [mdcat](https://github.com/BIRSAx2/mdcat/) (2026)
 - [mediainfo](https://mediaarea.net/MediaInfo/) (2026)
 - [nvimpager](https://github.com/lucc/nvimpager) (2026)
 - [odt2txt](https://github.com/dstosberg/odt2txt) (2017)

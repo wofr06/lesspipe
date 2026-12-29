@@ -155,7 +155,7 @@ filetype () {
 		if [[ $fchar != binary ]]; then
 		# text only file formats
 			case "$fext" in
-				html|htm|xml|pod|log)
+				html|htm|xml|xmq|pod|log)
 					ftype="$fext" ;;
 				pm)
 					ftype=perl ;;
@@ -605,9 +605,9 @@ isfinal () {
 				fi
 			fi
 			msg="$x: showing the output of ${cmd[*]}" ;;
-		xml)
+		xml|xmq)
 			[[ -z $file2 ]] &&
-			has_cmd xmq 'xmq: 4.0' && cmd=(isxmq "$1" xml) ;;
+			has_cmd xmq 'xmq: 4.0' && cmd=(isxmq "$1" "$x") ;;
 		html)
 			[[ -z $file2 ]] && has_htmlprog && cmd=(ishtml "$1") ;;
 		dtb|dts)
@@ -623,15 +623,19 @@ isfinal () {
 			fileext='java'
 			t=$(nexttmp 'class')
 			has_cmd procyon && cat "$1" > "$t" && cmd=(JAVA_TOOL_OPTIONS=-DAnsi=true procyon "$t") ;;
+		markdown)
+			[[ $COLOR = *always ]] && mdopt=(--ansi ) || mdopt=(-c)
+			{ has_cmd mdcat && cmd=(mdcat "${mdopt[@]}" "$1"); } ||
+			{ has_cmd pandoc && cmd=(pandoc -f "$x" -t plain --wrap=preserve "$1"); } ;;
 		docx)
 			{ has_cmd pandoc && cmd=(pandoc -f docx -t plain "$1"); } ||
 			{ has_cmd docx2txt && cmd=(docx2txt "$1" -); } ||
 			{ has_cmd libreoffice && cmd=(isoffice2 "$1"); } ;;
 		pptx)
-			{ has_cmd pptx2md && has_cmd pandoc && t2=$(nexttmp) &&
-				istemp "pptx2md --disable-image --disable-wmf -o $t2" "$1" && \
-					cmd=(pandoc -f markdown -t plain "$t2"); } ||
-			{ can_do_office && cmd=(isoffice "$1" ppt); } ;;
+			{ has_cmd pptx2md && t2=$(nexttmp) &&
+				{ { has_cmd mdcat && istemp "pptx2md --disable-image --disable-wmf -o $t2" "$1" && cmd=(mdcat "$t2"); } ||
+					{ has_cmd pandoc && istemp "pptx2md --disable-image --disable-wmf -o $t2" "$1" && cmd=(pandoc -f markdown -t plain "$t2"); } }; } ||
+						{ can_do_office && cmd=(isoffice "$1" ppt); } ;;
 		xlsx|ods)
 			{ has_cmd xlscat && cmd=(istemp "xlscat -L -R all" "$1"); } ||
 			{ can_do_office && cmd=(isoffice "$1" "$x"); } ;;
@@ -914,7 +918,6 @@ isoffice2 () {
 isxmq () {
 	[[ $XMQ_THEME == dark ]] && colarg="--bg=dark" || colarg="--bg=light";
 	[[ $COLOR == *always ]] || colarg="--bg=mono"
-	msg "xmq output, append :$2 to the filename to see the (colored) contents"
 	xmq "$1" render-terminal "$colarg"
 }
 
